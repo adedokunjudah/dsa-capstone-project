@@ -50,3 +50,43 @@ Every time you give an AI tool a significant prompt, add an entry. Three lines e
 - **What I asked:** Implement signup/login, scrypt password hashing, signed expiring HS256 tokens, bearer-token authorization, organizer/attendee role checks, private bookings, and real API-backed browser pages.
 - **What came back:** Added auth services and crypto helpers, bearer guards, SQLite user/password/hold migrations, attendee booking listing, real fetch API client, login/signup, attendee tickets and organizer dashboard pages, and authentication/authorization tests.
 - **What was wrong (or "nothing"):** The previous API used a caller-controlled `x-user-id` header and mock browser data; both had to be removed. Public signup intentionally excludes the staff role so visitors cannot grant themselves staff privileges. Staff check-in is not in the supplied Build 7 acceptance criteria.
+# AI implementation log
+
+## Build 8
+
+### Prompt
+Implement refunds, attendee cancellation, timed waitlist offers, unpaid booking expiry, concurrency safety, and a real automated test suite while preserving Build 1-7 behavior.
+
+### Implementation
+- Added a written refund policy: 100% at least 24 hours before event start, 50% less than 24 hours before start, and 0% after start.
+- Added paid and unpaid booking cancellation. Paid cancellations use `refunded` status and whole-currency-unit refund fields.
+- Added `waitlist_entries` storage and APIs for joining, listing, expiring and accepting offers.
+- Added 10-minute unpaid booking holds and 15-minute waitlist offers.
+- Added repository-level atomic seat cancellation, pending-booking expiry and waitlist acceptance operations.
+- Added SQLite migrations for refund and waitlist data; SQLite operations use `node:sqlite` transactions.
+- Updated browser pages for sold-out waitlisting, offer acceptance and cancellation/refund display.
+
+### Validation
+- Automated tests cover full/partial/no refund calculations, cancellation, exactly-once seat release, waitlist FIFO order, offer expiry rollover, unpaid hold expiry, concurrent final-seat booking and invalid waitlist states.
+- Existing Build 7 API, authentication and OpenAPI tests remain in the suite.
+
+# AI implementation log
+
+## Build 8
+
+### Prompt
+Implement refunds, attendee cancellation, timed waitlist offers, unpaid booking expiry, concurrency safety, and a real automated test suite while preserving Build 1-7 behavior.
+
+### Implementation
+- Added a written refund policy: 100% at least 24 hours before event start, 50% less than 24 hours before start, and 0% after start.
+- Added paid and unpaid booking cancellation. Paid cancellations use `refunded` status and whole-currency-unit refund fields.
+- Added `waitlist_entries` storage and APIs for joining, listing, expiring and accepting offers.
+- Added 10-minute unpaid booking holds and 15-minute waitlist offers.
+- Added repository-level atomic seat cancellation, pending-booking expiry and waitlist acceptance operations.
+- Added SQLite migrations for refund and waitlist data; SQLite operations use `node:sqlite` transactions.
+- Updated browser pages for sold-out waitlisting, offer acceptance and cancellation/refund display.
+
+### Validation
+- Automated tests cover full/partial/no refund calculations, cancellation, exactly-once seat release, waitlist FIFO order, offer expiry rollover, unpaid hold expiry, concurrent final-seat booking and invalid waitlist states.
+- Existing Build 7 API, authentication and OpenAPI tests remain in the suite.
+

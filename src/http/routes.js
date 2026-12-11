@@ -53,5 +53,17 @@ export function registerApiRoutes(router, { eventService, bookingService, authSe
     const user = requireRole(requireUser(request, tokenOptions), 'attendee');
     return { status: 200, body: await bookingService.cancel(user.id, params.reference) };
   });
+  router.post('/api/events/:id/waitlist', async ({ request, params, body }) => {
+    const user = requireRole(requireUser(request, tokenOptions), 'attendee');
+    return { status: 201, body: await bookingService.joinWaitlist(user.id, {...body, tierId: body?.tierId ?? params.id}) };
+  });
+  router.get('/api/waitlist', async ({ request }) => {
+    const user = requireRole(requireUser(request, tokenOptions), 'attendee');
+    return { status: 200, body: { entries: await bookingService.listWaitlist(user.id) } };
+  });
+  router.post('/api/waitlist-offers/:offerId/accept', async ({ request, params }) => {
+    const user = requireRole(requireUser(request, tokenOptions), 'attendee');
+    return { status: 200, body: await bookingService.acceptOffer(user.id, params.offerId) };
+  });
   return router;
 }

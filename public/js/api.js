@@ -23,6 +23,9 @@ export const createBooking = (input) => request('/api/bookings', { method:'POST'
 export const pay = (reference, paymentToken) => request(`/api/bookings/${encodeURIComponent(reference)}/pay`, { method:'POST', body:{paymentToken} });
 export const cancelBooking = (reference) => request(`/api/bookings/${encodeURIComponent(reference)}/cancel`, { method:'POST' });
 export const listMyBookings = () => request('/api/bookings');
+export const joinWaitlist = (eventId,input) => request(`/api/events/${encodeURIComponent(eventId)}/waitlist`, { method:'POST', body:input });
+export const listWaitlist = () => request('/api/waitlist');
+export const acceptWaitlistOffer = (offerId) => request(`/api/waitlist-offers/${encodeURIComponent(offerId)}/accept`, { method:'POST' });
 export const createEvent = (input) => request('/api/events', { method:'POST', body:input });
 export const addTier = (eventId,input) => request(`/api/events/${encodeURIComponent(eventId)}/tiers`, { method:'POST', body:input });
 export const publishEvent = (eventId) => request(`/api/events/${encodeURIComponent(eventId)}/publish`, { method:'POST' });
